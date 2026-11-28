@@ -1,0 +1,386 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.CLI/SMaRTTransfer.CLI.csproj": {}
+  },
+  "projects": {
+    "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.CLI/SMaRTTransfer.CLI.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.CLI/SMaRTTransfer.CLI.csproj",
+        "projectName": "SMaRTTransfer.CLI",
+        "projectPath": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.CLI/SMaRTTransfer.CLI.csproj",
+        "packagesPath": "/Users/anshilawania/.nuget/packages/",
+        "outputPath": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.CLI/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/anshilawania/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Core/SMaRTTransfer.Core.csproj": {
+                "projectPath": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Core/SMaRTTransfer.Core.csproj"
+              },
+              "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Data/SMaRTTransfer.Data.csproj": {
+                "projectPath": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Data/SMaRTTransfer.Data.csproj"
+              },
+              "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Web/SMaRTTransfer.Web.csproj": {
+                "projectPath": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Web/SMaRTTransfer.Web.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.Extensions.Hosting": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Hosting.Systemd": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Hosting.WindowsServices": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Serilog.Extensions.Hosting": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Serilog.Sinks.Console": {
+              "target": "Package",
+              "version": "[5.0.1, )"
+            },
+            "Serilog.Sinks.File": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.osx-arm64",
+              "version": "[8.0.29, 8.0.29]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.302/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Core/SMaRTTransfer.Core.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Core/SMaRTTransfer.Core.csproj",
+        "projectName": "SMaRTTransfer.Core",
+        "projectPath": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Core/SMaRTTransfer.Core.csproj",
+        "packagesPath": "/Users/anshilawania/.nuget/packages/",
+        "outputPath": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Core/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/anshilawania/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Data/SMaRTTransfer.Data.csproj": {
+                "projectPath": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Data/SMaRTTransfer.Data.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.Extensions.Configuration.Binder": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Hosting": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Quartz": {
+              "target": "Package",
+              "version": "[3.13.0, )"
+            },
+            "SSH.NET": {
+              "target": "Package",
+              "version": "[2024.1.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.302/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Data/SMaRTTransfer.Data.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Data/SMaRTTransfer.Data.csproj",
+        "projectName": "SMaRTTransfer.Data",
+        "projectPath": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Data/SMaRTTransfer.Data.csproj",
+        "packagesPath": "/Users/anshilawania/.nuget/packages/",
+        "outputPath": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Data/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/anshilawania/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.302/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Web/SMaRTTransfer.Web.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Web/SMaRTTransfer.Web.csproj",
+        "projectName": "SMaRTTransfer.Web",
+        "projectPath": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Web/SMaRTTransfer.Web.csproj",
+        "packagesPath": "/Users/anshilawania/.nuget/packages/",
+        "outputPath": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Web/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/anshilawania/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Core/SMaRTTransfer.Core.csproj": {
+                "projectPath": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Core/SMaRTTransfer.Core.csproj"
+              },
+              "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Data/SMaRTTransfer.Data.csproj": {
+                "projectPath": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Data/SMaRTTransfer.Data.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[6.4.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.osx-arm64",
+              "version": "[8.0.29, 8.0.29]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.302/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

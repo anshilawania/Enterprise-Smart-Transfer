@@ -1,0 +1,25 @@
+{
+  "Files": [
+    {
+      "Id": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Web/wwwroot/index.html",
+      "PackagePath": "staticwebassets/index.html"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.SMaRTTransfer.Web.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.build.SMaRTTransfer.Web.props",
+      "PackagePath": "build\\SMaRTTransfer.Web.props"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.buildMultiTargeting.SMaRTTransfer.Web.props",
+      "PackagePath": "buildMultiTargeting\\SMaRTTransfer.Web.props"
+    },
+    {
+      "Id": "obj/Release/net8.0/staticwebassets/msbuild.buildTransitive.SMaRTTransfer.Web.props",
+      "PackagePath": "buildTransitive\\SMaRTTransfer.Web.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

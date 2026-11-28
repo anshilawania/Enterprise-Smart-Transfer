@@ -1,0 +1,8 @@
+C:\Users\Dell\Desktop\SMaRT-Transfer\src\SMaRTTransfer.CLI\publish\appsettings.Development.json
+C:\Users\Dell\Desktop\SMaRT-Transfer\src\SMaRTTransfer.CLI\publish\appsettings.json
+C:\Users\Dell\Desktop\SMaRT-Transfer\src\SMaRTTransfer.CLI\publish\SMaRTTransfer.CLI.pdb
+C:\Users\Dell\Desktop\SMaRT-Transfer\src\SMaRTTransfer.CLI\publish\SMaRTTransfer.Web.runtimeconfig.json
+C:\Users\Dell\Desktop\SMaRT-Transfer\src\SMaRTTransfer.CLI\publish\SMaRTTransfer.Core.pdb
+C:\Users\Dell\Desktop\SMaRT-Transfer\src\SMaRTTransfer.CLI\publish\SMaRTTransfer.Data.pdb
+C:\Users\Dell\Desktop\SMaRT-Transfer\src\SMaRTTransfer.CLI\publish\SMaRTTransfer.Web.pdb
+C:\Users\Dell\Desktop\SMaRT-Transfer\src\SMaRTTransfer.CLI\publish\SMaRTTransfer.CLI.exe

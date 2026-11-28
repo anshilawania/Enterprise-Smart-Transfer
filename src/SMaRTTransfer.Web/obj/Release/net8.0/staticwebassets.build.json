@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "t2QAItMuhCThl1F5XJyTbJVZ8bwVnQNPZ24fAzzLSU4=",
+  "Source": "SMaRTTransfer.Web",
+  "BasePath": "_content/SMaRTTransfer.Web",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "SMaRTTransfer.Web/wwwroot",
+      "Source": "SMaRTTransfer.Web",
+      "ContentRoot": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Web/wwwroot/",
+      "BasePath": "_content/SMaRTTransfer.Web",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Web/wwwroot/index.html",
+      "SourceId": "SMaRTTransfer.Web",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/anshilawania/Enterprise-Smart-Transfer/src/SMaRTTransfer.Web/wwwroot/",
+      "BasePath": "_content/SMaRTTransfer.Web",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/index.html"
+    }
+  ]
+}

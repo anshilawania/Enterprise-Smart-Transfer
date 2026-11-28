@@ -1,0 +1,3012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise SMaRT Transfer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .logo::before {
+            content: "⇄";
+            font-size: 2rem;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #10b981;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .status-indicator::before {
+            content: "●";
+            animation: pulse 2s infinite;
+        }
+
+        .utc-clock {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.25rem;
+        }
+
+        .utc-time {
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #374151;
+            padding: 0.25rem 0.5rem;
+            background: #f9fafb;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+            min-width: 90px;
+            text-align: center;
+        }
+
+        .utc-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .nav-tabs {
+            background: white;
+            padding: 0 2rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .tab-list {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .tab {
+            padding: 1rem 0;
+            color: #6b7280;
+            text-decoration: none;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+
+        .tab:hover {
+            color: #2563eb;
+        }
+
+        .main-content {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            opacity: 0.7;
+        }
+
+        .metric {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 0.5rem 0;
+        }
+
+        .metric-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .transfer-list {
+            display: grid;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .transfer-item {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s ease;
+        }
+
+        .transfer-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        .transfer-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .transfer-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .db-icon {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .file-icon {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .transfer-details h4 {
+            margin-bottom: 0.25rem;
+            color: #1f2937;
+        }
+
+        .transfer-details p {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .status-scheduled {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-error {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        .form-container {
+            display: none;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .form-container.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: white;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .floating-action {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .floating-action:hover {
+            transform: scale(1.1);
+        }
+
+        .connection-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .connection-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-left: 4px solid #2563eb;
+        }
+
+        .connection-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .connection-type {
+            background: #f3f4f6;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        .logs-container {
+            background: #1f2937;
+            color: #f9fafb;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            height: 400px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+
+        .log-entry {
+            margin-bottom: 0.5rem;
+            padding: 0.25rem 0;
+        }
+
+        .log-info { color: #3b82f6; }
+        .log-success { color: #10b981; }
+        .log-warning { color: #f59e0b; }
+        .log-error { color: #ef4444; }
+
+        .table-container {
+            overflow-x: auto;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: top;
+        }
+
+        .data-table th {
+            background-color: #f9fafb;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .data-table tbody tr:hover {
+            background-color: #f9fafb;
+        }
+
+        .log-level-trace { color: #6b7280; }
+        .log-level-debug { color: #3b82f6; }
+        .log-level-information { color: #059669; }
+        .log-level-warning { color: #d97706; }
+        .log-level-error { color: #dc2626; }
+        .log-level-critical { color: #991b1b; font-weight: bold; }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+
+        .text-error { color: #dc2626; }
+        .text-warning { color: #d97706; }
+        .text-success { color: #059669; }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .truncate {
+            max-width: 200px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .expandable {
+            cursor: pointer;
+        }
+
+        .expandable:hover {
+            text-decoration: underline;
+        }
+
+        :root {
+            color-scheme: dark;
+            --page: #0a0f1b;
+            --sidebar: #0d1422;
+            --surface: #111a2b;
+            --surface-raised: #151f32;
+            --surface-hover: #1b2940;
+            --border: #243149;
+            --text: #edf2fb;
+            --muted: #91a0b8;
+            --accent: #818cf8;
+            --accent-bright: #a5b4fc;
+            --green: #34d399;
+            --amber: #fbbf24;
+            --red: #fb7185;
+        }
+
+        html {
+            background: var(--page);
+            color-scheme: dark;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 75% -12%, rgba(79, 70, 229, 0.13), transparent 38rem),
+                var(--page);
+            color: var(--text);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .header {
+            min-height: 76px;
+            margin-left: 252px;
+            padding: 1rem 2.5rem;
+            background: rgba(13, 20, 34, 0.82);
+            border-bottom: 1px solid var(--border);
+            box-shadow: none;
+            backdrop-filter: blur(16px);
+        }
+
+        .header > div:last-child {
+            gap: 1.25rem !important;
+        }
+
+        .header .logo {
+            display: none;
+        }
+
+        .utc-clock {
+            align-items: flex-start;
+            gap: 0.2rem;
+        }
+
+        .utc-label {
+            color: var(--muted);
+            font-size: 0.65rem;
+            letter-spacing: 0.14em;
+        }
+
+        .utc-time {
+            min-width: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .status-indicator {
+            padding: 0.5rem 0.8rem;
+            border: 1px solid rgba(52, 211, 153, 0.22);
+            border-radius: 999px;
+            background: rgba(52, 211, 153, 0.09);
+            color: #6ee7b7;
+            font-size: 0.78rem;
+        }
+
+        .status-indicator::before {
+            font-size: 0.65rem;
+        }
+
+        .nav-tabs {
+            position: fixed;
+            z-index: 5;
+            inset: 0 auto 0 0;
+            width: 252px;
+            padding: 1.7rem 1rem;
+            border: 0;
+            border-right: 1px solid var(--border);
+            background: linear-gradient(180deg, #0e1728 0%, var(--sidebar) 100%);
+        }
+
+        .nav-tabs .logo {
+            display: flex;
+            gap: 0.75rem;
+            margin: 0.1rem 0 2.7rem 0.6rem;
+            color: var(--text);
+            font-size: 1.12rem;
+            letter-spacing: -0.035em;
+        }
+
+        .nav-tabs .logo::before {
+            content: none;
+        }
+
+        .logo-mark {
+            display: grid;
+            width: 34px;
+            height: 34px;
+            place-items: center;
+            border: 1px solid rgba(165, 180, 252, 0.3);
+            border-radius: 11px;
+            background: linear-gradient(145deg, #6366f1, #4338ca);
+            color: #fff;
+            font-size: 1.1rem;
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.28);
+        }
+
+        .sidebar-caption {
+            margin: 0 0 0.65rem 0.75rem;
+            color: #64748b;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .tab-list {
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .tab {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.78rem 0.85rem;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            color: #9aa8bd;
+            font-size: 0.88rem;
+            transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .tab:hover {
+            background: rgba(148, 163, 184, 0.08);
+            color: #dbe5f5;
+        }
+
+        .tab.active {
+            border-color: rgba(129, 140, 248, 0.18);
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--accent-bright);
+        }
+
+        .tab-icon {
+            width: 1.3rem;
+            color: #8290a8;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .tab.active .tab-icon {
+            color: var(--accent-bright);
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            right: 1rem;
+            bottom: 1.25rem;
+            left: 1rem;
+            padding: 0.95rem 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.025);
+            color: var(--muted);
+            font-size: 0.75rem;
+            line-height: 1.55;
+        }
+
+        .sidebar-footer strong {
+            display: block;
+            color: #d8e1f0;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .main-content {
+            max-width: 1500px;
+            margin: 0 auto 0 252px;
+            padding: 2.2rem 2.5rem 5rem;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.5rem;
+            margin: 0 0 1.8rem;
+        }
+
+        .eyebrow {
+            margin-bottom: 0.45rem;
+            color: var(--accent-bright);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 {
+            color: var(--text);
+            font-size: clamp(1.65rem, 3vw, 2.1rem);
+            font-weight: 650;
+            letter-spacing: -0.045em;
+        }
+
+        .page-heading p {
+            margin-top: 0.45rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .dashboard-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .card,
+        .form-container {
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: linear-gradient(145deg, rgba(20, 30, 48, 0.98), rgba(15, 24, 40, 0.98));
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+        }
+
+        .card {
+            padding: 1.4rem;
+        }
+
+        .card::before {
+            display: none;
+        }
+
+        .card-header {
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .card-title {
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+
+        .card-icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid rgba(129, 140, 248, 0.2);
+            border-radius: 12px;
+            background: rgba(99, 102, 241, 0.12);
+            color: var(--accent-bright);
+            font-size: 1.2rem;
+            opacity: 1;
+        }
+
+        .metric {
+            margin: 0.9rem 0 0.25rem;
+            color: #c7d2fe;
+            font-size: 2.35rem;
+            letter-spacing: -0.06em;
+        }
+
+        .metric-label,
+        .stat-label {
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .transfer-list {
+            gap: 0.7rem;
+            margin-top: 1.2rem;
+        }
+
+        .transfer-item {
+            min-width: 0;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: rgba(9, 15, 27, 0.46);
+            box-shadow: none;
+        }
+
+        .transfer-item:hover {
+            transform: translateY(-1px);
+            border-color: #394967;
+            background: var(--surface-raised);
+            box-shadow: none;
+        }
+
+        .transfer-info {
+            min-width: 0;
+        }
+
+        .transfer-details h4 {
+            color: #e5ecf7;
+            font-size: 0.9rem;
+        }
+
+        .transfer-details p {
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+
+        .db-icon,
+        .file-icon {
+            background: rgba(99, 102, 241, 0.12);
+            color: #a5b4fc;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid transparent;
+            font-size: 0.72rem;
+        }
+
+        .status-active {
+            border-color: rgba(52, 211, 153, 0.2);
+            background: rgba(52, 211, 153, 0.09);
+            color: #6ee7b7;
+        }
+
+        .status-scheduled {
+            border-color: rgba(251, 191, 36, 0.2);
+            background: rgba(251, 191, 36, 0.09);
+            color: #fcd34d;
+        }
+
+        .status-error {
+            border-color: rgba(251, 113, 133, 0.2);
+            background: rgba(251, 113, 133, 0.09);
+            color: #fda4af;
+        }
+
+        .btn {
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.83rem;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+            box-shadow: 0 5px 16px rgba(79, 70, 229, 0.22);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #7477f5, #5b52ee);
+        }
+
+        .btn-secondary {
+            border-color: var(--border);
+            background: #182337;
+            color: #c3cee0;
+        }
+
+        .btn-secondary:hover {
+            background: #202e45;
+            color: white;
+        }
+
+        .btn:focus-visible,
+        .tab:focus-visible,
+        .form-input:focus-visible,
+        .form-select:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .form-container {
+            padding: 1.6rem;
+        }
+
+        .form-container h3 {
+            color: var(--text);
+        }
+
+        .form-group {
+            margin-bottom: 1.15rem;
+        }
+
+        .form-label,
+        .form-group > label:not(.form-label) {
+            color: #c2cde0;
+            font-size: 0.82rem;
+        }
+
+        .form-input,
+        .form-select {
+            min-height: 42px;
+            border: 1px solid #2b3951;
+            border-radius: 8px;
+            background: #0d1626;
+            color: var(--text);
+            font: inherit;
+            font-size: 0.86rem;
+        }
+
+        .form-input::placeholder {
+            color: #65748c;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: #7379f3;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .form-select option {
+            background: #111a2b;
+            color: var(--text);
+        }
+
+        .connection-cards {
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .connection-card {
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 10px;
+            background: var(--surface-raised);
+            box-shadow: none;
+        }
+
+        .connection-type {
+            border: 1px solid var(--border);
+            background: #0d1626;
+            color: var(--muted);
+        }
+
+        .logs-container {
+            border: 1px solid var(--border);
+            background: #090f1b;
+        }
+
+        .data-table th,
+        .data-table td {
+            border-bottom-color: var(--border);
+        }
+
+        .data-table th {
+            background: #141e30;
+            color: #b9c5d8;
+            font-size: 0.75rem;
+            letter-spacing: 0.03em;
+        }
+
+        .data-table td {
+            color: #cbd5e1;
+        }
+
+        .data-table tbody tr:hover {
+            background: rgba(129, 140, 248, 0.055);
+        }
+
+        .log-level-trace { color: #94a3b8; }
+        .log-level-debug { color: #93c5fd; }
+        .log-level-information { color: #6ee7b7; }
+        .log-level-warning { color: #fcd34d; }
+        .log-level-error,
+        .log-level-critical { color: #fda4af; }
+
+        .stat-item {
+            border-right: 1px solid var(--border);
+        }
+
+        .stat-item:last-child {
+            border-right: 0;
+        }
+
+        .stat-value {
+            color: #e6ecf7;
+        }
+
+        .text-error { color: #fda4af; }
+        .text-warning { color: #fcd34d; }
+        .text-success { color: #6ee7b7; }
+
+        #logsPagination,
+        #logsPagination span {
+            color: var(--muted);
+        }
+
+        #logsPagination {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .floating-action {
+            right: 2rem;
+            bottom: 2rem;
+            width: 54px;
+            height: 54px;
+            border: 1px solid rgba(199, 210, 254, 0.25);
+            border-radius: 17px;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            font-size: 1.7rem;
+            box-shadow: 0 10px 28px rgba(79, 70, 229, 0.32);
+        }
+
+        @media (max-width: 900px) {
+            .header {
+                padding-right: 1.4rem;
+                padding-left: 1.4rem;
+            }
+
+            .main-content {
+                padding-right: 1.4rem;
+                padding-left: 1.4rem;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .nav-tabs {
+                position: sticky;
+                inset: auto;
+                width: 100%;
+                padding: 0.8rem 1rem 0.6rem;
+                border-right: 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-tabs .logo {
+                margin: 0 0 0.75rem 0.25rem;
+            }
+
+            .sidebar-caption,
+            .sidebar-footer {
+                display: none;
+            }
+
+            .tab-list {
+                flex-direction: row;
+                gap: 0.25rem;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+
+            .tab-list::-webkit-scrollbar {
+                display: none;
+            }
+
+            .tab {
+                flex: 0 0 auto;
+                gap: 0.45rem;
+                padding: 0.65rem 0.7rem;
+                font-size: 0.78rem;
+            }
+
+            .header {
+                min-height: 62px;
+                margin-left: 0;
+                padding: 0.75rem 1rem;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1.4rem 1rem 5rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .page-heading .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .transfer-item {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.9rem;
+            }
+
+            .stat-item {
+                border-right: 0;
+            }
+
+            .floating-action {
+                right: 1rem;
+                bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-tabs">
+        <div class="logo"><span class="logo-mark" aria-hidden="true">⇄</span> Enterprise SMaRT Transfer</div>
+        <div class="sidebar-caption">Workspace</div>
+        <div class="tab-list">
+            <a href="#" class="tab active" data-page="dashboard" onclick="showPage('dashboard')"><span class="tab-icon" aria-hidden="true">⌂</span>Dashboard</a>
+            <a href="#" class="tab" data-page="transfers" onclick="showPage('transfers')"><span class="tab-icon" aria-hidden="true">⇄</span>Transfer Jobs</a>
+            <a href="#" class="tab" data-page="connections" onclick="showPage('connections')"><span class="tab-icon" aria-hidden="true">◇</span>Connections</a>
+            <a href="#" class="tab" data-page="logs" onclick="showPage('logs')"><span class="tab-icon" aria-hidden="true">≡</span>Logs</a>
+            <a href="#" class="tab" data-page="settings" onclick="showPage('settings')"><span class="tab-icon" aria-hidden="true">⚙</span>Settings</a>
+        </div>
+        <div class="sidebar-footer"><strong>Secure file movement</strong>Manage and monitor your enterprise data transfers.</div>
+    </nav>
+
+    <div class="header">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-left: auto;">
+            <div class="utc-clock">
+                <div class="utc-label">UTC TIME</div>
+                <div class="utc-time" id="utcClock">--:--:--</div>
+            </div>
+            <div class="status-indicator">Service Running</div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page-content active">
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">Workspace overview</div>
+                    <h1>Transfer dashboard</h1>
+                    <p>Monitor your data pipelines and connection health.</p>
+                </div>
+                <button class="btn btn-primary" onclick="showNewTransferForm()">+ New transfer job</button>
+            </div>
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Total Transfer Jobs</div>
+                            <div id="totalJobsMetric" class="metric">-</div>
+                            <div class="metric-label">Configured jobs</div>
+                        </div>
+                        <div class="card-icon">📋</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Active Connections</div>
+                            <div id="activeConnectionsMetric" class="metric">-</div>
+                            <div class="metric-label">Connected sources & destinations</div>
+                        </div>
+                        <div class="card-icon">🔗</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Recent Transfer Jobs</div>
+                <div id="dashboardTransferList" class="transfer-list">
+                    <!-- Recent transfer jobs will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Transfer Jobs Page -->
+        <div id="transfers" class="page-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Transfer Jobs</div>
+                    <button class="btn btn-primary" onclick="showNewTransferForm()">
+                        <span style="color: white;">+</span> New Transfer Job
+                    </button>
+                </div>
+                
+                <div id="transferJobsList" class="transfer-list">
+                    <!-- Transfer jobs will be loaded here dynamically -->
+                </div>
+            </div>
+
+            <!-- New Transfer Form -->
+            <div id="newTransferForm" class="form-container">
+                <h3 style="margin-bottom: 1.5rem;">Create New Transfer Job</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">Job Name</label>
+                    <input type="text" class="form-input" placeholder="Enter job name">
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Source Connection</label>
+                        <select class="form-select" id="sourceConnectionSelect">
+                            <option value="">Select source connection...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Destination Connection</label>
+                        <select class="form-select" id="destinationConnectionSelect">
+                            <option value="">Select destination connection...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">File Name Pattern</label>
+                    <input type="text" class="form-input" placeholder="e.g., sales_report_{YYYY-MM-DD}.csv">
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Schedule Type</label>
+                        <select class="form-select" id="scheduleTypeSelect">
+                            <option value="0">Manual only</option>
+                            <option value="1">Hourly</option>
+                            <option value="2">Daily</option>
+                            <option value="3">Weekly</option>
+                            <option value="4">Monthly</option>
+                            <option value="5">Watch for changes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Run Time</label>
+                        <input type="time" id="runTime" class="form-input" value="02:00">
+                    </div>
+                </div>
+
+                <!-- Weekly/Monthly schedule options (New) -->
+                <div class="form-group" id="weeklyOptions" style="display: none;">
+                    <label class="form-label">Day of Week</label>
+                    <select class="form-select" id="weeklyDaySelect">
+                        <option value="1">Monday</option>
+                        <option value="2">Tuesday</option>
+                        <option value="3">Wednesday</option>
+                        <option value="4">Thursday</option>
+                        <option value="5">Friday</option>
+                        <option value="6">Saturday</option>
+                        <option value="0">Sunday</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="monthlyOptions" style="display: none;">
+                    <label class="form-label">Day of Month</label>
+                    <select class="form-select" id="monthlyDateSelect"></select>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="createTransferJob()">Create Transfer Job</button>
+                    <button class="btn btn-secondary" onclick="hideNewTransferForm()">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Edit Transfer Job Form -->
+            <div id="editTransferForm" class="form-container">
+                <h3 style="margin-bottom: 1.5rem;">Edit Transfer Job</h3>
+                
+                <input type="hidden" id="editJobId" value="">
+                
+                <div class="form-group">
+                    <label class="form-label">Job Name</label>
+                    <input type="text" id="editJobName" class="form-input" placeholder="Enter job name">
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Source Connection</label>
+                        <select class="form-select" id="editSourceConnectionSelect">
+                            <option value="">Select source connection...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Destination Connection</label>
+                        <select class="form-select" id="editDestinationConnectionSelect">
+                            <option value="">Select destination connection...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">File Name Pattern</label>
+                    <input type="text" id="editFilePattern" class="form-input" placeholder="e.g., sales_report_{YYYY-MM-DD}.csv">
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Schedule Type</label>
+                        <select class="form-select" id="editScheduleTypeSelect">
+                            <option value="0">Manual only</option>
+                            <option value="1">Hourly</option>
+                            <option value="2">Daily</option>
+                            <option value="3">Weekly</option>
+                            <option value="4">Monthly</option>
+                            <option value="5">Watch for changes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Run Time</label>
+                        <input type="time" id="editRunTime" class="form-input" value="02:00">
+                    </div>
+                </div>
+
+                <!-- Weekly/Monthly schedule options (Edit) -->
+                <div class="form-group" id="editWeeklyOptions" style="display: none;">
+                    <label class="form-label">Day of Week</label>
+                    <select class="form-select" id="editWeeklyDaySelect">
+                        <option value="1">Monday</option>
+                        <option value="2">Tuesday</option>
+                        <option value="3">Wednesday</option>
+                        <option value="4">Thursday</option>
+                        <option value="5">Friday</option>
+                        <option value="6">Saturday</option>
+                        <option value="0">Sunday</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="editMonthlyOptions" style="display: none;">
+                    <label class="form-label">Day of Month</label>
+                    <select class="form-select" id="editMonthlyDateSelect"></select>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="updateTransferJob()">Update Transfer Job</button>
+                    <button class="btn btn-secondary" onclick="hideEditTransferForm()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Connections Page -->
+        <div id="connections" class="page-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Data Source Connections</div>
+                    <button class="btn btn-primary" onclick="showAddConnectionForm()">
+                        <span style="color: white;">+</span> Add Connection
+                    </button>
+                </div>
+                
+                <div id="connectionsContainer" class="connection-cards">
+                    <!-- Connections will be loaded here dynamically -->
+                </div>
+            </div>
+
+            <!-- Add Connection Form -->
+            <div id="addConnectionForm" class="form-container">
+                <h3 style="margin-bottom: 1.5rem;">Add New Connection</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">Connection Type</label>
+                    <select id="connectionType" class="form-select" onchange="toggleConnectionFields()">
+                        <option value="">Select connection type...</option>
+                        <option value="filesystem">File System</option>
+                        <option value="sftp">SFTP</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Connection Name</label>
+                    <input type="text" id="connectionName" class="form-input" placeholder="Enter connection name">
+                </div>
+
+                <!-- File System Fields -->
+                <div id="filesystemFields" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">Base Path</label>
+                        <input type="text" id="fsBasePath" class="form-input" placeholder="e.g., /data/files">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">File Pattern</label>
+                        <input type="text" id="fsFilePattern" class="form-input" placeholder="e.g., *.txt" value="*.*">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="fsIncludeSubdirectories"> Include subdirectories
+                        </label>
+                    </div>
+                </div>
+
+                <!-- SFTP Fields -->
+                <div id="sftpFields" style="display: none;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Host</label>
+                            <input type="text" id="sftpHost" class="form-input" placeholder="e.g., sftp.example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Port</label>
+                            <input type="number" id="sftpPort" class="form-input" value="22">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Username</label>
+                            <input type="text" id="sftpUsername" class="form-input" placeholder="Username">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="sftpPassword" class="form-input" placeholder="Password">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Remote Base Path</label>
+                        <input type="text" id="sftpBasePath" class="form-input" placeholder="e.g., /uploads" value="/">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Private Key Path (optional)</label>
+                        <input type="text" id="sftpKeyPath" class="form-input" placeholder="Path to private key file">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="saveConnection()">Save Connection</button>
+                    <button class="btn btn-secondary" onclick="hideAddConnectionForm()">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Edit Connection Form -->
+            <div id="editConnectionForm" class="form-container">
+                <h3 style="margin-bottom: 1.5rem;">Edit Connection</h3>
+                
+                <input type="hidden" id="editConnectionId" value="">
+                
+                <div class="form-group">
+                    <label class="form-label">Connection Type</label>
+                    <select id="editConnectionType" class="form-select" onchange="toggleEditConnectionFields()" disabled>
+                        <option value="">Select connection type...</option>
+                        <option value="filesystem">File System</option>
+                        <option value="sftp">SFTP</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Connection Name</label>
+                    <input type="text" id="editConnectionName" class="form-input" placeholder="Enter connection name">
+                </div>
+
+                <!-- File System Fields -->
+                <div id="editFilesystemFields" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">Base Path</label>
+                        <input type="text" id="editFsBasePath" class="form-input" placeholder="e.g., /data/files">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">File Pattern</label>
+                        <input type="text" id="editFsFilePattern" class="form-input" placeholder="e.g., *.txt" value="*.*">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="editFsIncludeSubdirectories"> Include subdirectories
+                        </label>
+                    </div>
+                </div>
+
+                <!-- SFTP Fields -->
+                <div id="editSftpFields" style="display: none;">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Host</label>
+                            <input type="text" id="editSftpHost" class="form-input" placeholder="e.g., sftp.example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Port</label>
+                            <input type="number" id="editSftpPort" class="form-input" value="22">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Username</label>
+                            <input type="text" id="editSftpUsername" class="form-input" placeholder="Username">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="editSftpPassword" class="form-input" placeholder="Password">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Remote Base Path</label>
+                        <input type="text" id="editSftpBasePath" class="form-input" placeholder="e.g., /uploads" value="/">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Private Key Path (optional)</label>
+                        <input type="text" id="editSftpKeyPath" class="form-input" placeholder="Path to private key file">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="updateConnection()">Update Connection</button>
+                    <button class="btn btn-secondary" onclick="hideEditConnectionForm()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs Page -->
+        <div id="logs" class="page-content">
+            <!-- Log Filters -->
+            <div class="card" style="margin-bottom: 1rem;">
+                <div class="card-header">
+                    <div class="card-title">Log Filters</div>
+                    <div>
+                        <button class="btn btn-secondary" onclick="resetLogFilters()">Reset Filters</button>
+                        <button class="btn btn-secondary" onclick="clearLogs()">Clear All Logs</button>
+                        <button class="btn btn-primary" onclick="exportLogs()">Export Logs</button>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">From Date</label>
+                        <input type="datetime-local" id="logFilterFromDate" class="form-input" onchange="applyLogFilters()">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">To Date</label>
+                        <input type="datetime-local" id="logFilterToDate" class="form-input" onchange="applyLogFilters()">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Level</label>
+                        <select id="logFilterLevel" class="form-select" onchange="applyLogFilters()">
+                            <option value="">All Levels</option>
+                            <option value="0">Trace</option>
+                            <option value="1">Debug</option>
+                            <option value="2">Information</option>
+                            <option value="3">Warning</option>
+                            <option value="4">Error</option>
+                            <option value="5">Critical</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Job Name</label>
+                        <input type="text" id="logFilterJobName" class="form-input" placeholder="Filter by job name" oninput="debounceLogFilter()">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Connection Name</label>
+                        <input type="text" id="logFilterConnectionName" class="form-input" placeholder="Filter by connection name" oninput="debounceLogFilter()">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Operation</label>
+                        <select id="logFilterOperation" class="form-select" onchange="applyLogFilters()">
+                            <option value="">All Operations</option>
+                            <option value="connect">Connect</option>
+                            <option value="upload">Upload</option>
+                            <option value="download">Download</option>
+                            <option value="test">Test</option>
+                            <option value="watch">Watch</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Log Summary -->
+            <div class="card" style="margin-bottom: 1rem;">
+                <div class="card-title">Log Summary</div>
+                <div class="form-row" id="logSummary">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalLogsCount">-</div>
+                        <div class="stat-label">Total Logs</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value text-error" id="errorLogsCount">-</div>
+                        <div class="stat-label">Errors</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value text-warning" id="warningLogsCount">-</div>
+                        <div class="stat-label">Warnings</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value text-success" id="infoLogsCount">-</div>
+                        <div class="stat-label">Information</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logs Table -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Transfer Logs</div>
+                    <div id="logsPagination">
+                        <button class="btn btn-small" onclick="loadPreviousLogs()" id="prevLogsBtn" disabled>Previous</button>
+                        <span id="logsPageInfo">Page 1</span>
+                        <button class="btn btn-small" onclick="loadNextLogs()" id="nextLogsBtn" disabled>Next</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th onclick="sortLogs('Timestamp')" style="cursor: pointer;">
+                                    Timestamp <span id="sortTimestamp">↓</span>
+                                </th>
+                                <th onclick="sortLogs('Level')" style="cursor: pointer;">
+                                    Level <span id="sortLevel"></span>
+                                </th>
+                                <th>Message</th>
+                                <th onclick="sortLogs('JobName')" style="cursor: pointer;">
+                                    Job <span id="sortJobName"></span>
+                                </th>
+                                <th onclick="sortLogs('ConnectionName')" style="cursor: pointer;">
+                                    Connection <span id="sortConnectionName"></span>
+                                </th>
+                                <th>Operation</th>
+                                <th>File</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsTableBody">
+                            <tr>
+                                <td colspan="8" style="text-align: center; padding: 2rem;">
+                                    Loading logs...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="settings" class="page-content">
+            <div class="card">
+                <div class="card-title">Application Settings</div>
+                
+                <div class="form-group">
+                    <label class="form-label">Service Port</label>
+                    <input type="number" class="form-input" value="9876">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Log Level</label>
+                    <select class="form-select">
+                        <option>INFO</option>
+                        <option>DEBUG</option>
+                        <option>WARNING</option>
+                        <option>ERROR</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Max Concurrent Transfers</label>
+                    <input type="number" class="form-input" value="5">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Transfer Timeout (minutes)</label>
+                    <input type="number" class="form-input" value="30">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Retry Attempts</label>
+                    <input type="number" class="form-input" value="3">
+                </div>
+
+                <button class="btn btn-primary">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-action" onclick="showNewTransferForm()">+</div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected page
+            const page = document.getElementById(pageId);
+            if (!page) return;
+            page.classList.add('active');
+            
+            // Keep navigation state in sync, including calls from action buttons.
+            document.querySelector(`.tab[data-page="${pageId}"]`)?.classList.add('active');
+        }
+
+        function showNewTransferForm() {
+            document.getElementById('newTransferForm').classList.add('active');
+            // Switch to transfers page if not already there
+            showPage('transfers');
+        }
+
+        function hideNewTransferForm() {
+            document.getElementById('newTransferForm').classList.remove('active');
+        }
+
+        // API functions
+        async function loadConnections() {
+            try {
+                const response = await fetch('/api/connections');
+                const connections = await response.json();
+                
+                const sourceSelect = document.getElementById('sourceConnectionSelect');
+                const destSelect = document.getElementById('destinationConnectionSelect');
+                
+                // Update transfer job form dropdowns if they exist
+                if (sourceSelect && destSelect) {
+                    // Clear existing options (keep first default option)
+                    sourceSelect.innerHTML = '<option value="">Select source connection...</option>';
+                    destSelect.innerHTML = '<option value="">Select destination connection...</option>';
+                    
+                    connections.forEach(conn => {
+                        if (conn.type === 0) { // FileSystem
+                            const option = new Option(conn.name, conn.id);
+                            sourceSelect.appendChild(option);
+                        } else if (conn.type === 1) { // SFTP
+                            const option = new Option(conn.name, conn.id);
+                            destSelect.appendChild(option);
+                        }
+                    });
+                }
+
+                // Update connections page
+                updateConnectionsDisplay(connections);
+            } catch (error) {
+                console.error('Failed to load connections:', error);
+            }
+        }
+
+        function updateConnectionsDisplay(connections) {
+            const container = document.getElementById('connectionsContainer');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            if (connections.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #6b7280; margin: 2rem 0;">No connections configured. Click "Add Connection" to get started.</p>';
+                return;
+            }
+            
+            connections.forEach(conn => {
+                const connectionCard = document.createElement('div');
+                connectionCard.className = 'connection-card';
+                
+                const typeLabel = conn.type === 0 ? 'File System' : 'SFTP';
+                const typeColor = conn.type === 0 ? '#16a34a' : '#2563eb';
+                
+                let details = '';
+                if (conn.type === 0) {
+                    // File System connection
+                    const fsConn = conn;
+                    details = `
+                        <p><strong>Path:</strong> ${fsConn.basePath || 'Not specified'}</p>
+                        <p><strong>Pattern:</strong> ${fsConn.filePattern || '*.*'}</p>
+                        <p><strong>Include Subdirs:</strong> ${fsConn.includeSubdirectories ? 'Yes' : 'No'}</p>
+                    `;
+                } else {
+                    // SFTP connection
+                    const sftpConn = conn;
+                    details = `
+                        <p><strong>Host:</strong> ${sftpConn.host || 'Not specified'}</p>
+                        <p><strong>Port:</strong> ${sftpConn.port || 22}</p>
+                        <p><strong>Username:</strong> ${sftpConn.username || 'Not specified'}</p>
+                        <p><strong>Remote Path:</strong> ${sftpConn.remoteBasePath || '/'}</p>
+                    `;
+                }
+                
+                connectionCard.innerHTML = `
+                    <div class="connection-header">
+                        <h4>${conn.name}</h4>
+                        <span class="connection-type" style="background-color: ${typeColor}20; color: ${typeColor};">${typeLabel}</span>
+                    </div>
+                    ${details}
+                    <p><strong>Status:</strong> <span id="status-${conn.id}" style="color: #6b7280;">Unknown</span></p>
+                    <div style="margin-top: 1rem;">
+                        <button class="btn btn-secondary" onclick="testConnectionStatus('${conn.id}')">Test Connection</button>
+                        <button class="btn btn-secondary" onclick="editConnection('${conn.id}')">Edit</button>
+                        <button class="btn btn-secondary" style="color: #dc2626;" onclick="deleteConnection('${conn.id}')">Delete</button>
+                    </div>
+                `;
+                
+                container.appendChild(connectionCard);
+            });
+        }
+
+        async function loadTransferJobs() {
+            try {
+                const response = await fetch('/api/transfer-jobs');
+                const jobs = await response.json();
+                
+                // Update transfer jobs display
+                updateTransferJobsList(jobs);
+            } catch (error) {
+                console.error('Failed to load transfer jobs:', error);
+            }
+        }
+
+        function updateTransferJobsList(jobs) {
+            const transferList = document.getElementById('transferJobsList');
+            if (!transferList) return;
+            
+            transferList.innerHTML = '';
+            
+            if (jobs.length === 0) {
+                transferList.innerHTML = '<p style="text-align: center; color: #6b7280; margin: 2rem 0;">No transfer jobs configured. Click "New Transfer Job" to get started.</p>';
+                return;
+            }
+            
+            jobs.forEach(job => {
+                const statusClass = job.lastRunStatus === 2 ? 'status-active' : 
+                                  job.lastRunStatus === 3 ? 'status-error' : 'status-scheduled';
+                                  
+                const statusText = job.lastRunStatus === 2 ? 'Completed' : 
+                                 job.lastRunStatus === 3 ? 'Failed' : 
+                                 job.lastRunStatus === 1 ? 'Running' : 'Scheduled';
+                
+                const lastRun = job.lastRunAt ? new Date(job.lastRunAt).toLocaleString() : 'Never';
+                
+                const scheduleText = getScheduleText(job.scheduleType);
+                const sourceIcon = job.sourceType === 0 ? '📄' : '🗄️';
+                const sourceIconClass = job.sourceType === 0 ? 'file-icon' : 'db-icon';
+                
+                const jobElement = document.createElement('div');
+                jobElement.className = 'transfer-item';
+                jobElement.innerHTML = `
+                    <div class="transfer-info">
+                        <div class="transfer-icon ${sourceIconClass}">${sourceIcon}</div>
+                        <div class="transfer-details">
+                            <h4>${job.name}</h4>
+                            <p>Source: ${job.sourceConnection?.name || 'Unknown'} → Destination: ${job.destinationConnection?.name || 'Unknown'}</p>
+                            <p>Schedule: ${scheduleText} • Last run: ${lastRun} • Status: <span class="${statusClass}">${statusText}</span></p>
+                            ${job.filePattern ? `<p>Pattern: ${job.filePattern}</p>` : ''}
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-secondary" onclick="editJob('${job.id}')">Edit</button>
+                        <button class="btn btn-primary" onclick="runJob('${job.id}')">Run Now</button>
+                        <button class="btn btn-secondary" style="color: #dc2626;" onclick="deleteJob('${job.id}')">Delete</button>
+                    </div>
+                `;
+                transferList.appendChild(jobElement);
+            });
+        }
+
+        function getScheduleText(scheduleType) {
+            switch(scheduleType) {
+                case 0: return 'Manual';
+                case 1: return 'Hourly';
+                case 2: return 'Daily';
+                case 3: return 'Weekly';
+                case 4: return 'Monthly';
+                case 5: return 'Watch for changes';
+                default: return 'Unknown';
+            }
+        }
+
+        function toggleScheduleOptions(context) {
+            const isEdit = context === 'edit';
+            const scheduleTypeSelect = document.getElementById(isEdit ? 'editScheduleTypeSelect' : 'scheduleTypeSelect');
+            const weeklyOptions = document.getElementById(isEdit ? 'editWeeklyOptions' : 'weeklyOptions');
+            const monthlyOptions = document.getElementById(isEdit ? 'editMonthlyOptions' : 'monthlyOptions');
+            if (!scheduleTypeSelect) return;
+            const scheduleType = parseInt(scheduleTypeSelect.value);
+            weeklyOptions.style.display = scheduleType === 3 ? 'block' : 'none';
+            monthlyOptions.style.display = scheduleType === 4 ? 'block' : 'none';
+        }
+
+        function buildCronExpression(scheduleType, timeHHmm, weeklyDay, monthlyDate) {
+            if (!timeHHmm) return '';
+            const [hourStr, minuteStr] = timeHHmm.split(':');
+            const hour = parseInt(hourStr || '0');
+            const minute = parseInt(minuteStr || '0');
+            if (Number.isNaN(hour) || Number.isNaN(minute)) return '';
+            // Hourly
+            if (scheduleType === 1) {
+                return `${minute} * * * *`;
+            }
+            // Daily
+            if (scheduleType === 2) {
+                return `${minute} ${hour} * * *`;
+            }
+            if (scheduleType === 3 && weeklyDay !== undefined && weeklyDay !== null) {
+                return `${minute} ${hour} * * ${weeklyDay}`;
+            }
+            if (scheduleType === 4 && monthlyDate) {
+                return `${minute} ${hour} ${monthlyDate} * *`;
+            }
+            return '';
+        }
+
+        function parseCronToUi(cron, context) {
+            if (!cron) return;
+            const parts = cron.trim().split(/\s+/);
+            if (parts.length < 5) return;
+            const [min, hour, dom, _mon, dow] = parts;
+            const isEdit = context === 'edit';
+            const timeEl = document.getElementById(isEdit ? 'editRunTime' : 'runTime');
+            if (timeEl && min !== '*' && hour !== '*') {
+                const hh = String(parseInt(hour)).padStart(2, '0');
+                const mm = String(parseInt(min)).padStart(2, '0');
+                timeEl.value = `${hh}:${mm}`;
+            }
+            const scheduleTypeSelect = document.getElementById(isEdit ? 'editScheduleTypeSelect' : 'scheduleTypeSelect');
+            if (!scheduleTypeSelect) return;
+            const scheduleType = parseInt(scheduleTypeSelect.value);
+            if (scheduleType === 3 && dow && dow !== '*') {
+                const dayEl = document.getElementById(isEdit ? 'editWeeklyDaySelect' : 'weeklyDaySelect');
+                if (dayEl) dayEl.value = dow === '7' ? '0' : dow;
+            }
+            if (scheduleType === 4 && dom && dom !== '*') {
+                const dateEl = document.getElementById(isEdit ? 'editMonthlyDateSelect' : 'monthlyDateSelect');
+                if (dateEl) dateEl.value = dom;
+            }
+        }
+
+        async function deleteJob(jobId) {
+            if (!confirm('Are you sure you want to delete this transfer job?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/transfer-jobs/${jobId}`, { method: 'DELETE' });
+                
+                if (response.ok) {
+                    alert('Transfer job deleted successfully!');
+                    loadTransferJobs(); // Refresh the jobs list
+                } else {
+                    alert('Failed to delete transfer job');
+                }
+            } catch (error) {
+                alert(`Failed to delete transfer job: ${error.message}`);
+            }
+        }
+
+        async function testConnection(connectionId) {
+            try {
+                const response = await fetch(`/api/connections/${connectionId}/test`, { method: 'POST' });
+                const result = await response.json();
+                
+                if (result.isConnected) {
+                    alert('Connection test successful!');
+                } else {
+                    alert(`Connection test failed: ${result.errorMessage || 'Unknown error'}`);
+                }
+            } catch (error) {
+                alert(`Connection test failed: ${error.message}`);
+            }
+        }
+
+        async function testConnectionStatus(connectionId) {
+            const statusElement = document.getElementById(`status-${connectionId}`);
+            if (statusElement) {
+                statusElement.innerHTML = '<span style="color: #f59e0b;">Testing...</span>';
+            }
+            
+            try {
+                const response = await fetch(`/api/connections/${connectionId}/test`, { method: 'POST' });
+                const result = await response.json();
+                
+                if (statusElement) {
+                    if (result.isConnected) {
+                        statusElement.innerHTML = '<span style="color: #10b981;">✓ Connected</span>';
+                    } else {
+                        statusElement.innerHTML = '<span style="color: #dc2626;">✗ Failed</span>';
+                    }
+                }
+            } catch (error) {
+                if (statusElement) {
+                    statusElement.innerHTML = '<span style="color: #dc2626;">✗ Error</span>';
+                }
+                console.error('Connection test failed:', error);
+            }
+        }
+
+        function showAddConnectionForm() {
+            document.getElementById('addConnectionForm').classList.add('active');
+        }
+
+        function hideAddConnectionForm() {
+            document.getElementById('addConnectionForm').classList.remove('active');
+            clearConnectionForm();
+        }
+
+        function toggleConnectionFields() {
+            const connectionType = document.getElementById('connectionType').value;
+            const filesystemFields = document.getElementById('filesystemFields');
+            const sftpFields = document.getElementById('sftpFields');
+            
+            filesystemFields.style.display = connectionType === 'filesystem' ? 'block' : 'none';
+            sftpFields.style.display = connectionType === 'sftp' ? 'block' : 'none';
+        }
+
+        function clearConnectionForm() {
+            document.getElementById('connectionType').value = '';
+            document.getElementById('connectionName').value = '';
+            // File System fields
+            document.getElementById('fsBasePath').value = '';
+            document.getElementById('fsFilePattern').value = '*.*';
+            document.getElementById('fsIncludeSubdirectories').checked = false;
+            // SFTP fields
+            document.getElementById('sftpHost').value = '';
+            document.getElementById('sftpPort').value = '22';
+            document.getElementById('sftpUsername').value = '';
+            document.getElementById('sftpPassword').value = '';
+            document.getElementById('sftpBasePath').value = '/';
+            document.getElementById('sftpKeyPath').value = '';
+            
+            toggleConnectionFields();
+        }
+
+        async function saveConnection() {
+            const connectionType = document.getElementById('connectionType').value;
+            const connectionName = document.getElementById('connectionName').value;
+            
+            if (!connectionType || !connectionName) {
+                alert('Please fill in the connection type and name');
+                return;
+            }
+            
+            let connectionData = { name: connectionName };
+            let endpoint = '';
+            
+            if (connectionType === 'filesystem') {
+                const basePath = document.getElementById('fsBasePath').value;
+                if (!basePath) {
+                    alert('Please specify the base path for the file system connection');
+                    return;
+                }
+                
+                connectionData = {
+                    name: connectionName,
+                    basePath: basePath,
+                    filePattern: document.getElementById('fsFilePattern').value || '*.*',
+                    includeSubdirectories: document.getElementById('fsIncludeSubdirectories').checked
+                };
+                endpoint = '/api/connections/filesystem';
+                
+            } else if (connectionType === 'sftp') {
+                const host = document.getElementById('sftpHost').value;
+                const username = document.getElementById('sftpUsername').value;
+                const password = document.getElementById('sftpPassword').value;
+                
+                if (!host || !username) {
+                    alert('Please specify the host and username for the SFTP connection');
+                    return;
+                }
+                
+                connectionData = {
+                    name: connectionName,
+                    host: host,
+                    port: parseInt(document.getElementById('sftpPort').value) || 22,
+                    username: username,
+                    password: password,
+                    remoteBasePath: document.getElementById('sftpBasePath').value || '/',
+                    privateKeyPath: document.getElementById('sftpKeyPath').value || ''
+                };
+                endpoint = '/api/connections/sftp';
+            }
+            
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(connectionData)
+                });
+                
+                if (response.ok) {
+                    const connection = await response.json();
+                    showNotification('Connection saved successfully!', 'success');
+                    addLogEntry('success', `New ${connectionType} connection '${connectionName}' created successfully`);
+                    hideAddConnectionForm();
+                    loadConnections(); // Refresh the connections list
+                } else {
+                    const error = await response.text();
+                    alert(`Failed to save connection: ${error}`);
+                }
+            } catch (error) {
+                alert(`Failed to save connection: ${error.message}`);
+            }
+        }
+
+        async function deleteConnection(connectionId) {
+            if (!confirm('Are you sure you want to delete this connection?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/connections/${connectionId}`, { method: 'DELETE' });
+                
+                if (response.ok) {
+                    alert('Connection deleted successfully!');
+                    loadConnections(); // Refresh the connections list
+                } else {
+                    alert('Failed to delete connection');
+                }
+            } catch (error) {
+                alert(`Failed to delete connection: ${error.message}`);
+            }
+        }
+
+        async function editConnection(connectionId) {
+            try {
+                const response = await fetch(`/api/connections/${connectionId}`);
+                if (!response.ok) {
+                    showNotification('Failed to load connection details', 'error');
+                    return;
+                }
+                
+                const connection = await response.json();
+                
+                // Populate edit form
+                document.getElementById('editConnectionId').value = connection.id;
+                document.getElementById('editConnectionName').value = connection.name;
+                
+                if (connection.type === 0) { // FileSystem
+                    document.getElementById('editConnectionType').value = 'filesystem';
+                    document.getElementById('editFsBasePath').value = connection.basePath || '';
+                    document.getElementById('editFsFilePattern').value = connection.filePattern || '*.*';
+                    document.getElementById('editFsIncludeSubdirectories').checked = connection.includeSubdirectories || false;
+                } else { // SFTP
+                    document.getElementById('editConnectionType').value = 'sftp';
+                    document.getElementById('editSftpHost').value = connection.host || '';
+                    document.getElementById('editSftpPort').value = connection.port || 22;
+                    document.getElementById('editSftpUsername').value = connection.username || '';
+                    document.getElementById('editSftpPassword').value = connection.password || '';
+                    document.getElementById('editSftpBasePath').value = connection.remoteBasePath || '/';
+                    document.getElementById('editSftpKeyPath').value = connection.privateKeyPath || '';
+                }
+                
+                toggleEditConnectionFields();
+                document.getElementById('editConnectionForm').classList.add('active');
+            } catch (error) {
+                showNotification(`Failed to load connection: ${error.message}`, 'error');
+            }
+        }
+
+        function hideEditConnectionForm() {
+            document.getElementById('editConnectionForm').classList.remove('active');
+        }
+
+        function toggleEditConnectionFields() {
+            const connectionType = document.getElementById('editConnectionType').value;
+            const filesystemFields = document.getElementById('editFilesystemFields');
+            const sftpFields = document.getElementById('editSftpFields');
+            
+            filesystemFields.style.display = connectionType === 'filesystem' ? 'block' : 'none';
+            sftpFields.style.display = connectionType === 'sftp' ? 'block' : 'none';
+        }
+
+        async function updateConnection() {
+            const connectionId = document.getElementById('editConnectionId').value;
+            const connectionType = document.getElementById('editConnectionType').value;
+            const connectionName = document.getElementById('editConnectionName').value;
+            
+            if (!connectionType || !connectionName) {
+                showNotification('Please fill in the connection name', 'error');
+                return;
+            }
+            
+            let connectionData = { name: connectionName };
+            let endpoint = '';
+            
+            if (connectionType === 'filesystem') {
+                const basePath = document.getElementById('editFsBasePath').value;
+                if (!basePath) {
+                    showNotification('Please specify the base path for the file system connection', 'error');
+                    return;
+                }
+                
+                connectionData = {
+                    id: connectionId,
+                    name: connectionName,
+                    basePath: basePath,
+                    filePattern: document.getElementById('editFsFilePattern').value || '*.*',
+                    includeSubdirectories: document.getElementById('editFsIncludeSubdirectories').checked
+                };
+                endpoint = `/api/connections/filesystem/${connectionId}`;
+                
+            } else if (connectionType === 'sftp') {
+                const host = document.getElementById('editSftpHost').value;
+                const username = document.getElementById('editSftpUsername').value;
+                
+                if (!host || !username) {
+                    showNotification('Please specify the host and username for the SFTP connection', 'error');
+                    return;
+                }
+                
+                connectionData = {
+                    id: connectionId,
+                    name: connectionName,
+                    host: host,
+                    port: parseInt(document.getElementById('editSftpPort').value) || 22,
+                    username: username,
+                    password: document.getElementById('editSftpPassword').value,
+                    remoteBasePath: document.getElementById('editSftpBasePath').value || '/',
+                    privateKeyPath: document.getElementById('editSftpKeyPath').value || ''
+                };
+                endpoint = `/api/connections/sftp/${connectionId}`;
+            }
+            
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(connectionData)
+                });
+                
+                if (response.ok) {
+                    showNotification('Connection updated successfully!', 'success');
+                    addLogEntry('success', `${connectionType} connection '${connectionName}' updated successfully`);
+                    hideEditConnectionForm();
+                    loadConnections(); // Refresh the connections list
+                } else {
+                    const error = await response.text();
+                    showNotification(`Failed to update connection: ${error}`, 'error');
+                }
+            } catch (error) {
+                showNotification(`Failed to update connection: ${error.message}`, 'error');
+            }
+        }
+
+        async function runJob(jobId) {
+            const button = event.target;
+            const originalText = button.textContent;
+            
+            try {
+                // Update button to show loading state
+                button.textContent = 'Running...';
+                button.disabled = true;
+                button.style.backgroundColor = '#f59e0b';
+                
+                const response = await fetch(`/api/transfer-jobs/${jobId}/execute`, { method: 'POST' });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    showNotification(`Transfer job started successfully! Status: ${result.status}`, 'success');
+                    addLogEntry('info', `Transfer job execution started for job ID: ${jobId}`);
+                    
+                    // Refresh jobs list immediately to show running status
+                    loadTransferJobs();
+                    loadDashboardData();
+                    
+                    // Poll for completion
+                    pollJobStatus(jobId, button, originalText);
+                } else {
+                    const errorText = await response.text();
+                    showNotification(`Failed to start transfer job: ${errorText}`, 'error');
+                    button.textContent = originalText;
+                    button.disabled = false;
+                    button.style.backgroundColor = '';
+                }
+            } catch (error) {
+                showNotification(`Failed to start transfer job: ${error.message}`, 'error');
+                button.textContent = originalText;
+                button.disabled = false;
+                button.style.backgroundColor = '';
+            }
+        }
+
+        async function pollJobStatus(jobId, button, originalText) {
+            let attempts = 0;
+            const maxAttempts = 30; // Poll for up to 5 minutes (30 * 10 seconds)
+            
+            const pollInterval = setInterval(async () => {
+                attempts++;
+                
+                try {
+                    const response = await fetch(`/api/transfer-jobs/${jobId}`);
+                    if (response.ok) {
+                        const job = await response.json();
+                        
+                        // Check if job is no longer running
+                        if (job.lastRunStatus !== 1) { // 1 = Running
+                            clearInterval(pollInterval);
+                            
+                            // Update button
+                            button.textContent = originalText;
+                            button.disabled = false;
+                            button.style.backgroundColor = '';
+                            
+                            // Show completion notification
+                            const statusText = job.lastRunStatus === 2 ? 'completed successfully' : 'failed';
+                            const notificationType = job.lastRunStatus === 2 ? 'success' : 'error';
+                            showNotification(`Transfer job ${statusText}!`, notificationType);
+                            addLogEntry(notificationType, `Transfer job ${statusText} for job ID: ${jobId}`);
+                            
+                            // Refresh data
+                            loadTransferJobs();
+                            loadDashboardData();
+                            
+                            return;
+                        }
+                        
+                        // Still running, update display
+                        loadTransferJobs();
+                        loadDashboardData();
+                    }
+                } catch (error) {
+                    console.error('Error polling job status:', error);
+                }
+                
+                // Stop polling after max attempts
+                if (attempts >= maxAttempts) {
+                    clearInterval(pollInterval);
+                    button.textContent = originalText;
+                    button.disabled = false;
+                    button.style.backgroundColor = '';
+                    showNotification('Transfer job status polling timed out', 'warning');
+                }
+            }, 10000); // Poll every 10 seconds
+        }
+
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 1000;
+                max-width: 400px;
+                word-wrap: break-word;
+                animation: slideIn 0.3s ease-out;
+            `;
+            
+            // Set background color based on type
+            const colors = {
+                success: '#10b981',
+                error: '#ef4444',
+                warning: '#f59e0b',
+                info: '#3b82f6'
+            };
+            notification.style.backgroundColor = colors[type] || colors.info;
+            notification.textContent = message;
+            
+            // Add slide-in animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideIn 0.3s ease-out reverse';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 5000);
+        }
+
+        async function editJob(jobId) {
+            try {
+                const response = await fetch(`/api/transfer-jobs/${jobId}`);
+                if (!response.ok) {
+                    showNotification('Failed to load transfer job details', 'error');
+                    return;
+                }
+                
+                const job = await response.json();
+                
+                // Populate edit form
+                document.getElementById('editJobId').value = job.id;
+                document.getElementById('editJobName').value = job.name;
+                document.getElementById('editFilePattern').value = job.filePattern || '';
+                document.getElementById('editScheduleTypeSelect').value = job.scheduleType;
+                toggleScheduleOptions('edit');
+                parseCronToUi(job.cronExpression, 'edit');
+                
+                // Load connections for dropdowns
+                await loadConnectionsForEdit();
+                
+                // Set selected connections
+                document.getElementById('editSourceConnectionSelect').value = job.sourceConnectionId;
+                document.getElementById('editDestinationConnectionSelect').value = job.destinationConnectionId;
+                
+                document.getElementById('editTransferForm').classList.add('active');
+            } catch (error) {
+                showNotification(`Failed to load transfer job: ${error.message}`, 'error');
+            }
+        }
+
+        async function loadConnectionsForEdit() {
+            try {
+                const response = await fetch('/api/connections');
+                const connections = await response.json();
+                
+                const sourceSelect = document.getElementById('editSourceConnectionSelect');
+                const destSelect = document.getElementById('editDestinationConnectionSelect');
+                
+                // Clear existing options (keep first default option)
+                sourceSelect.innerHTML = '<option value="">Select source connection...</option>';
+                destSelect.innerHTML = '<option value="">Select destination connection...</option>';
+                
+                connections.forEach(conn => {
+                    if (conn.type === 0) { // FileSystem
+                        const option = new Option(conn.name, conn.id);
+                        sourceSelect.appendChild(option);
+                    } else if (conn.type === 1) { // SFTP
+                        const option = new Option(conn.name, conn.id);
+                        destSelect.appendChild(option);
+                    }
+                });
+            } catch (error) {
+                console.error('Failed to load connections for edit:', error);
+            }
+        }
+
+        function hideEditTransferForm() {
+            document.getElementById('editTransferForm').classList.remove('active');
+        }
+
+        async function updateTransferJob() {
+            const jobId = document.getElementById('editJobId').value;
+            const jobName = document.getElementById('editJobName').value;
+            const sourceConnectionId = document.getElementById('editSourceConnectionSelect').value;
+            const destinationConnectionId = document.getElementById('editDestinationConnectionSelect').value;
+            const filePattern = document.getElementById('editFilePattern').value;
+            const scheduleType = parseInt(document.getElementById('editScheduleTypeSelect').value);
+
+            if (!jobName || !sourceConnectionId || !destinationConnectionId) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+
+            const transferJob = {
+                id: jobId,
+                name: jobName,
+                sourceType: 0, // FileSystem
+                sourceConnectionId: sourceConnectionId,
+                destinationConnectionId: destinationConnectionId,
+                filePattern: filePattern || '*.*',
+                destinationFileName: filePattern || '{FILENAME}_{YYYY-MM-DD}.{EXT}',
+                scheduleType: scheduleType,
+                cronExpression: (function(){
+                    const runTime = document.getElementById('editRunTime').value || '02:00';
+                    if (scheduleType === 1) {
+                        return buildCronExpression(scheduleType, runTime, null, null);
+                    } else if (scheduleType === 2) {
+                        return buildCronExpression(scheduleType, runTime, null, null);
+                    } else if (scheduleType === 3) {
+                        const weeklyDay = parseInt(document.getElementById('editWeeklyDaySelect').value);
+                        return buildCronExpression(scheduleType, runTime, weeklyDay, null);
+                    } else if (scheduleType === 4) {
+                        const monthlyDate = parseInt(document.getElementById('editMonthlyDateSelect').value);
+                        return buildCronExpression(scheduleType, runTime, null, monthlyDate);
+                    }
+                    return '';
+                })(),
+                isEnabled: true
+            };
+
+            try {
+                const response = await fetch(`/api/transfer-jobs/${jobId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(transferJob)
+                });
+
+                if (response.ok) {
+                    showNotification('Transfer job updated successfully!', 'success');
+                    addLogEntry('success', `Transfer job '${jobName}' updated successfully`);
+                    hideEditTransferForm();
+                    loadTransferJobs();
+                    loadDashboardData();
+                } else {
+                    const error = await response.text();
+                    showNotification(`Failed to update transfer job: ${error}`, 'error');
+                }
+            } catch (error) {
+                showNotification(`Failed to update transfer job: ${error.message}`, 'error');
+            }
+        }
+
+        async function createTransferJob() {
+            const form = document.getElementById('newTransferForm');
+            const jobName = form.querySelector('input[placeholder="Enter job name"]').value;
+            const sourceConnectionId = document.getElementById('sourceConnectionSelect').value;
+            const destinationConnectionId = document.getElementById('destinationConnectionSelect').value;
+            const filePattern = form.querySelector('input[placeholder*="sales_report_"]').value;
+            const scheduleType = parseInt(document.getElementById('scheduleTypeSelect').value);
+
+            if (!jobName || !sourceConnectionId || !destinationConnectionId) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const transferJob = {
+                name: jobName,
+                sourceType: 0, // FileSystem
+                sourceConnectionId: sourceConnectionId,
+                destinationConnectionId: destinationConnectionId,
+                filePattern: filePattern || '*.*',
+                destinationFileName: filePattern || '{FILENAME}_{YYYY-MM-DD}.{EXT}',
+                scheduleType: scheduleType,
+                cronExpression: (function(){
+                    const runTime = document.getElementById('runTime').value || '02:00';
+                    if (scheduleType === 1) {
+                        return buildCronExpression(scheduleType, runTime, null, null);
+                    } else if (scheduleType === 2) {
+                        return buildCronExpression(scheduleType, runTime, null, null);
+                    } else if (scheduleType === 3) {
+                        const weeklyDay = parseInt(document.getElementById('weeklyDaySelect').value);
+                        return buildCronExpression(scheduleType, runTime, weeklyDay, null);
+                    } else if (scheduleType === 4) {
+                        const monthlyDate = parseInt(document.getElementById('monthlyDateSelect').value);
+                        return buildCronExpression(scheduleType, runTime, null, monthlyDate);
+                    }
+                    return '';
+                })()
+            };
+
+            try {
+                const response = await fetch('/api/transfer-jobs', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(transferJob)
+                });
+
+                if (response.ok) {
+                    alert('Transfer job created successfully!');
+                    hideNewTransferForm();
+                    loadTransferJobs();
+                    
+                    // Clear form
+                    form.querySelector('input[placeholder="Enter job name"]').value = '';
+                    document.getElementById('sourceConnectionSelect').value = '';
+                    document.getElementById('destinationConnectionSelect').value = '';
+                    form.querySelector('input[placeholder*="sales_report_"]').value = '';
+                } else {
+                    const error = await response.text();
+                    alert(`Failed to create transfer job: ${error}`);
+                }
+            } catch (error) {
+                alert(`Failed to create transfer job: ${error.message}`);
+            }
+        }
+
+        async function loadDashboardData() {
+            try {
+                // Load connections and jobs in parallel
+                const [connectionsResponse, jobsResponse] = await Promise.all([
+                    fetch('/api/connections'),
+                    fetch('/api/transfer-jobs')
+                ]);
+                
+                const connections = await connectionsResponse.json();
+                const jobs = await jobsResponse.json();
+                
+                // Update total jobs metric
+                const totalJobsElement = document.getElementById('totalJobsMetric');
+                if (totalJobsElement) {
+                    totalJobsElement.textContent = jobs.length;
+                }
+                
+                // Update active connections metric (count connections that are active)
+                const activeConnectionsElement = document.getElementById('activeConnectionsMetric');
+                if (activeConnectionsElement) {
+                    const activeConnections = connections.filter(conn => conn.isActive);
+                    activeConnectionsElement.textContent = activeConnections.length;
+                }
+                
+                // Update recent transfer jobs list on dashboard
+                updateDashboardTransfersList(jobs);
+                
+            } catch (error) {
+                console.error('Failed to load dashboard data:', error);
+                // Set fallback values if API fails
+                const totalJobsElement = document.getElementById('totalJobsMetric');
+                const activeConnectionsElement = document.getElementById('activeConnectionsMetric');
+                if (totalJobsElement) totalJobsElement.textContent = '0';
+                if (activeConnectionsElement) activeConnectionsElement.textContent = '0';
+            }
+        }
+
+        function updateDashboardTransfersList(jobs) {
+            const dashboardTransferList = document.getElementById('dashboardTransferList');
+            if (!dashboardTransferList) return;
+            
+            dashboardTransferList.innerHTML = '';
+            
+            if (jobs.length === 0) {
+                dashboardTransferList.innerHTML = '<p style="text-align: center; color: #6b7280; margin: 2rem 0;">No transfer jobs configured.</p>';
+                return;
+            }
+            
+            // Show the most recent 5 jobs
+            const recentJobs = jobs.slice(0, 5);
+            
+            recentJobs.forEach(job => {
+                const statusClass = job.lastRunStatus === 2 ? 'status-active' : 
+                                  job.lastRunStatus === 3 ? 'status-error' : 'status-scheduled';
+                                  
+                const statusText = job.lastRunStatus === 2 ? 'Completed' : 
+                                 job.lastRunStatus === 3 ? 'Failed' : 
+                                 job.lastRunStatus === 1 ? 'Running' : 'Scheduled';
+                
+                const lastRun = job.lastRunAt ? new Date(job.lastRunAt).toLocaleString() : 'Never';
+                const sourceIcon = job.sourceType === 0 ? '📄' : '🗄️';
+                const sourceIconClass = job.sourceType === 0 ? 'file-icon' : 'db-icon';
+                
+                const jobElement = document.createElement('div');
+                jobElement.className = 'transfer-item';
+                jobElement.innerHTML = `
+                    <div class="transfer-info">
+                        <div class="transfer-icon ${sourceIconClass}">${sourceIcon}</div>
+                        <div class="transfer-details">
+                            <h4>${job.name}</h4>
+                            <p>Source: ${job.sourceConnection?.name || 'Unknown'} → Destination: ${job.destinationConnection?.name || 'Unknown'}</p>
+                            <p>Last run: ${lastRun} • Status: <span class="${statusClass}">${statusText}</span></p>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary" onclick="runJob('${job.id}')">Run Now</button>
+                    </div>
+                `;
+                dashboardTransferList.appendChild(jobElement);
+            });
+        }
+
+        // Initialize data when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add initial log entry
+            addLogEntry('info', 'Enterprise SMaRT Transfer UI loaded successfully');
+            
+            loadConnections();
+            loadTransferJobs();
+            loadDashboardData();
+            // Populate day-of-month selects (1-31)
+            const monthlySelects = [document.getElementById('monthlyDateSelect'), document.getElementById('editMonthlyDateSelect')];
+            monthlySelects.forEach(sel => {
+                if (!sel) return;
+                if (sel.options.length === 0) {
+                    for (let d = 1; d <= 31; d++) {
+                        const opt = document.createElement('option');
+                        opt.value = String(d);
+                        opt.textContent = String(d);
+                        sel.appendChild(opt);
+                    }
+                }
+            });
+            // Hook schedule type change to toggle weekly/monthly options
+            const newScheduleType = document.getElementById('scheduleTypeSelect');
+            const editScheduleType = document.getElementById('editScheduleTypeSelect');
+            if (newScheduleType) newScheduleType.addEventListener('change', () => toggleScheduleOptions('new'));
+            if (editScheduleType) editScheduleType.addEventListener('change', () => toggleScheduleOptions('edit'));
+            // Initial toggle state
+            toggleScheduleOptions('new');
+            
+            // Initialize UTC clock
+            updateUtcClock();
+            setInterval(updateUtcClock, 1000); // Update every second
+            
+            // Refresh data periodically
+            setInterval(() => {
+                loadTransferJobs();
+                loadDashboardData();
+            }, 30000); // Every 30 seconds
+        });
+
+        // Log management variables
+        let currentLogPage = 0;
+        let currentLogFilters = {};
+        let currentLogSort = { field: 'Timestamp', descending: true };
+        let logFilterTimeout;
+        const logsPerPage = 50;
+
+        // Load logs on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('logs').classList.contains('active')) {
+                loadLogs();
+                loadLogSummary();
+            }
+        });
+
+        // Load logs with current filters and pagination
+        async function loadLogs(resetPage = false) {
+            if (resetPage) {
+                currentLogPage = 0;
+            }
+
+            try {
+                const params = new URLSearchParams({
+                    skip: currentLogPage * logsPerPage,
+                    take: logsPerPage,
+                    sortBy: currentLogSort.field,
+                    sortDescending: currentLogSort.descending,
+                    ...currentLogFilters
+                });
+
+                const response = await fetch(`/api/logs?${params}`);
+                const data = await response.json();
+
+                displayLogs(data.logs);
+                updateLogsPagination(data);
+            } catch (error) {
+                console.error('Error loading logs:', error);
+                showNotification('Failed to load logs', 'error');
+            }
+        }
+
+        // Display logs in the table
+        function displayLogs(logs) {
+            const tbody = document.getElementById('logsTableBody');
+            
+            if (logs.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 2rem; color: #6b7280;">
+                            No logs found
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = logs.map(log => `
+                <tr>
+                    <td>${formatDateTime(log.timestamp)}</td>
+                    <td class="log-level-${formatLogLevel(log.level).toLowerCase()}">${formatLogLevel(log.level)}</td>
+                    <td class="truncate expandable" title="${escapeHtml(log.message)}" onclick="showLogDetails('${log.id}')">
+                        ${escapeHtml(log.message)}
+                    </td>
+                    <td>${escapeHtml(log.jobName || '')}</td>
+                    <td>${escapeHtml(log.connectionName || '')}</td>
+                    <td>${escapeHtml(log.operation || '')}</td>
+                    <td class="truncate" title="${escapeHtml(log.filePath || '')}">
+                        ${escapeHtml(log.filePath || '')}
+                    </td>
+                    <td>${log.duration ? formatDuration(log.duration) : ''}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Update pagination controls
+        function updateLogsPagination(data) {
+            const pageInfo = document.getElementById('logsPageInfo');
+            const prevBtn = document.getElementById('prevLogsBtn');
+            const nextBtn = document.getElementById('nextLogsBtn');
+
+            const currentPageNum = currentLogPage + 1;
+            const totalPages = Math.ceil(data.totalCount / logsPerPage);
+
+            pageInfo.textContent = `Page ${currentPageNum} of ${totalPages} (${data.totalCount} total)`;
+            prevBtn.disabled = currentLogPage === 0;
+            nextBtn.disabled = !data.hasMore;
+        }
+
+        // Load log summary
+        async function loadLogSummary() {
+            try {
+                const params = new URLSearchParams(currentLogFilters);
+                const response = await fetch(`/api/logs/summary?${params}`);
+                const data = await response.json();
+
+                document.getElementById('totalLogsCount').textContent = data.totalLogs;
+                document.getElementById('errorLogsCount').textContent = data.errorCount;
+                document.getElementById('warningLogsCount').textContent = data.warningCount;
+                document.getElementById('infoLogsCount').textContent = data.infoCount;
+            } catch (error) {
+                console.error('Error loading log summary:', error);
+            }
+        }
+
+        // Apply log filters
+        function applyLogFilters() {
+            const filters = {};
+            
+            const fromDate = document.getElementById('logFilterFromDate').value;
+            if (fromDate) filters.fromDate = fromDate;
+            
+            const toDate = document.getElementById('logFilterToDate').value;
+            if (toDate) filters.toDate = toDate;
+            
+            const level = document.getElementById('logFilterLevel').value;
+            if (level) filters.level = level;
+            
+            const jobName = document.getElementById('logFilterJobName').value;
+            if (jobName) filters.jobName = jobName;
+            
+            const connectionName = document.getElementById('logFilterConnectionName').value;
+            if (connectionName) filters.connectionName = connectionName;
+            
+            const operation = document.getElementById('logFilterOperation').value;
+            if (operation) filters.operation = operation;
+
+            currentLogFilters = filters;
+            loadLogs(true);
+            loadLogSummary();
+        }
+
+        // Debounced filter application for text inputs
+        function debounceLogFilter() {
+            clearTimeout(logFilterTimeout);
+            logFilterTimeout = setTimeout(applyLogFilters, 500);
+        }
+
+        // Reset log filters
+        function resetLogFilters() {
+            document.getElementById('logFilterFromDate').value = '';
+            document.getElementById('logFilterToDate').value = '';
+            document.getElementById('logFilterLevel').value = '';
+            document.getElementById('logFilterJobName').value = '';
+            document.getElementById('logFilterConnectionName').value = '';
+            document.getElementById('logFilterOperation').value = '';
+            
+            currentLogFilters = {};
+            loadLogs(true);
+            loadLogSummary();
+        }
+
+        // Sort logs
+        function sortLogs(field) {
+            // Clear all sort indicators
+            document.querySelectorAll('[id^="sort"]').forEach(span => span.textContent = '');
+            
+            // Update sort state
+            if (currentLogSort.field === field) {
+                currentLogSort.descending = !currentLogSort.descending;
+            } else {
+                currentLogSort.field = field;
+                currentLogSort.descending = true;
+            }
+            
+            // Update sort indicator
+            const indicator = document.getElementById(`sort${field}`);
+            if (indicator) {
+                indicator.textContent = currentLogSort.descending ? '↓' : '↑';
+            }
+            
+            loadLogs(true);
+        }
+
+        // Pagination functions
+        function loadPreviousLogs() {
+            if (currentLogPage > 0) {
+                currentLogPage--;
+                loadLogs();
+            }
+        }
+
+        function loadNextLogs() {
+            currentLogPage++;
+            loadLogs();
+        }
+
+        // Clear all logs
+        async function clearLogs() {
+            if (!confirm('Are you sure you want to clear all logs? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/logs', { method: 'DELETE' });
+                
+                if (response.ok) {
+                    showNotification('All logs cleared successfully', 'success');
+                    loadLogs(true);
+                    loadLogSummary();
+                } else {
+                    showNotification('Failed to clear logs', 'error');
+                }
+            } catch (error) {
+                console.error('Error clearing logs:', error);
+                showNotification('Failed to clear logs', 'error');
+            }
+        }
+
+        // Export logs
+        async function exportLogs() {
+            try {
+                const params = new URLSearchParams(currentLogFilters);
+                const response = await fetch(`/api/logs/export?${params}&format=csv`);
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `transfer_logs_${new Date().toISOString().split('T')[0]}.csv`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                    
+                    showNotification('Logs exported successfully', 'success');
+                } else {
+                    showNotification('Failed to export logs', 'error');
+                }
+            } catch (error) {
+                console.error('Error exporting logs:', error);
+                showNotification('Failed to export logs', 'error');
+            }
+        }
+
+        // Utility functions
+        function formatDateTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleString();
+        }
+
+        function updateUtcClock() {
+            const now = new Date();
+            const hours = String(now.getUTCHours()).padStart(2, '0');
+            const minutes = String(now.getUTCMinutes()).padStart(2, '0');
+            const seconds = String(now.getUTCSeconds()).padStart(2, '0');
+            const timeString = `${hours}:${minutes}:${seconds}`;
+            
+            const clockElement = document.getElementById('utcClock');
+            if (clockElement) {
+                clockElement.textContent = timeString;
+            }
+        }
+
+        function formatLogLevel(level) {
+            const levels = {
+                0: 'Trace',
+                1: 'Debug', 
+                2: 'Info',
+                3: 'Warning',
+                4: 'Error',
+                5: 'Critical'
+            };
+            return levels[level] || 'Unknown';
+        }
+
+        function formatDuration(duration) {
+            if (!duration) return '';
+            
+            // Parse duration string (e.g., "00:00:01.5")
+            const parts = duration.split(':');
+            if (parts.length >= 3) {
+                const seconds = parseFloat(parts[2]);
+                const minutes = parseInt(parts[1]);
+                const hours = parseInt(parts[0]);
+                
+                if (hours > 0) return `${hours}h ${minutes}m ${seconds.toFixed(1)}s`;
+                if (minutes > 0) return `${minutes}m ${seconds.toFixed(1)}s`;
+                return `${seconds.toFixed(1)}s`;
+            }
+            
+            return duration;
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Legacy function for backward compatibility
+        function addLogEntry(level, message) {
+            // This function is kept for backward compatibility with existing code
+            // In a real implementation, this would call the API to create a log entry
+            console.log(`[${level.toUpperCase()}] ${message}`);
+        }
+
+        // Override the navigation function to load logs when logs page is shown
+        const originalShowPage = window.showPage;
+        window.showPage = function(pageId) {
+            originalShowPage(pageId);
+            if (pageId === 'logs') {
+                loadLogs(true);
+                loadLogSummary();
+            }
+        };
+    </script>
+</body>
+</html>

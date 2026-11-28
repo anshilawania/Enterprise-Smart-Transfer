@@ -1,0 +1,32 @@
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/bin/Debug/net8.0/SMaRTTransfer.Core.deps.json
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/bin/Debug/net8.0/SMaRTTransfer.Core.dll
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/bin/Debug/net8.0/SMaRTTransfer.Core.pdb
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/bin/Debug/net8.0/SMaRTTransfer.Data.dll
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/bin/Debug/net8.0/SMaRTTransfer.Data.pdb
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.csproj.AssemblyReference.cache
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.AssemblyInfoInputs.cache
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.AssemblyInfo.cs
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.csproj.CoreCompileInputs.cache
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.sourcelink.json
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTra.865BDF4D.Up2Date
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.dll
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/refint/SMaRTTransfer.Core.dll
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.pdb
+C:/Users/Dell/Desktop/SMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/ref/SMaRTTransfer.Core.dll
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/bin/Debug/net8.0/SMaRTTransfer.Core.deps.json
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/bin/Debug/net8.0/SMaRTTransfer.Core.dll
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/bin/Debug/net8.0/SMaRTTransfer.Core.pdb
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/bin/Debug/net8.0/SMaRTTransfer.Data.dll
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/bin/Debug/net8.0/SMaRTTransfer.Data.pdb
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.csproj.AssemblyReference.cache
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.GeneratedMSBuildEditorConfig.editorconfig
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.AssemblyInfoInputs.cache
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.AssemblyInfo.cs
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.csproj.CoreCompileInputs.cache
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.sourcelink.json
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTra.865BDF4D.Up2Date
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.dll
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/refint/SMaRTTransfer.Core.dll
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/SMaRTTransfer.Core.pdb
+/Users/anshilawania/utils_anshi/My Projects /EnterPriseSMaRT-Transfer/src/SMaRTTransfer.Core/obj/Debug/net8.0/ref/SMaRTTransfer.Core.dll

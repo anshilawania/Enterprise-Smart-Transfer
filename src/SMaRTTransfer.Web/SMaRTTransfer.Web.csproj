@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\SMaRTTransfer.Core\SMaRTTransfer.Core.csproj" />
+    <ProjectReference Include="..\SMaRTTransfer.Data\SMaRTTransfer.Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>WinExe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Exclude local test DB and logs from publish output -->
+    <Content Remove="smart_transfer.db" />
+    <None Remove="smart_transfer.db" />
+    <Content Remove="logs/**" />
+    <None Remove="logs/**" />
+  </ItemGroup>
+
+  <Target Name="CleanPublishArtifacts" AfterTargets="Publish">
+    <!-- Safety: if anything leaked into publish dir, delete it -->
+    <RemoveDir Directories="$(PublishDir)logs" />
+    <Delete Files="$(PublishDir)smart_transfer.db" ContinueOnError="true" />
+  </Target>
+
+</Project>
